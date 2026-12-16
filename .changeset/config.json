@@ -1,10 +1,11 @@
 {
-  "$schema": "https://unpkg.com/@changesets/config@3.1.4/schema.json",
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "changelog": [
     "@changesets/changelog-github",
     { "repo": "ccntrq/git-jira-branch" }
   ],
   "commit": false,
+  "format": false,
   "fixed": [],
   "linked": [],
   "access": "public",
