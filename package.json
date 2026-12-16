@@ -67,9 +67,9 @@
   "dependencies": {
     "@effect/cli": "0.77.2",
     "@effect/platform": "0.97.4",
-    "@effect/platform-node": "0.108.4",
+    "@effect/platform-node": "4.2.1",
     "@effect/printer": "0.51.0",
     "@effect/printer-ansi": "0.51.0",
-    "effect": "3.22.6"
+    "effect": "4.2.1"
   }
 }
