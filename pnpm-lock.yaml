@@ -37,8 +37,8 @@ importers:
         specifier: ^3.2.0
         version: 3.2.0
       '@effect/vitest':
-        specifier: 0.30.1
-        version: 0.30.1(effect@3.22.6)(vitest@5.1.2)
+        specifier: 4.2.1
+        version: 4.2.1(effect@3.22.6)(vitest@5.1.2)
       '@tsconfig/node22':
         specifier: ^22.0.8
         version: 22.0.8
@@ -292,11 +292,11 @@ packages:
     peerDependencies:
       effect: ^3.22.0
 
-  '@effect/vitest@0.30.1':
-    resolution: {integrity: sha512-RkVje95T+ni6vAgI787XRbM4scAe+x/5FSQxrqZH19LtvoTWeFgImaRCoJXOy5rOwvShb7skJtrRbYtqEZi65A==}
+  '@effect/vitest@4.2.1':
+    resolution: {integrity: sha512-7F/u/v1xbegPssiyTjGUzpFe2U0V/+jJ4I0KgPPjdc4HNHb35fDPJBWd57Ok8GdT2EDF9n8DIa6EHMcFCCFQfg==}
     peerDependencies:
-      effect: ^3.22.4
-      vitest: ^3.2.0 || ^4.0.0
+      effect: ^4.2.1
+      vitest: '>=5.0.0 <6.0.0'
 
   '@effect/workflow@0.19.1':
     resolution: {integrity: sha512-irU6ddHdIxYOhv0cJiJTk2AUxRmPYjRJ5JdB5UCvpJC4vLCyR2XyKspiCNDiEX1aSGPhVWEXhVMWXR1cErMS3A==}
@@ -1498,7 +1498,7 @@ snapshots:
     dependencies:
       effect: 3.22.6
 
-  '@effect/vitest@0.30.1(effect@3.22.6)(vitest@5.1.2)':
+  '@effect/vitest@4.2.1(effect@3.22.6)(vitest@5.1.2)':
     dependencies:
       effect: 3.22.6
       vitest: 5.1.2(@types/node@22.20.8)(@vitest/ui@5.1.2)(vite@8.1.4(@types/node@22.20.8)(yaml@2.9.0))
