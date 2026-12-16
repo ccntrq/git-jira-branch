@@ -197,11 +197,7 @@ export const matchGitCreateJiraBranchResult: {
 );
 
 export type GitJiraBranchError =
-  | AppConfigError
-  | UsageError
-  | GitExecError
-  | JiraApiError
-  | GitHubApiError;
+  AppConfigError | UsageError | GitExecError | JiraApiError | GitHubApiError;
 
 export declare namespace GitJiraBranchError {
   export interface Proto {

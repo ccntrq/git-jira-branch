@@ -30,8 +30,8 @@ $ git jira-branch create MYAPP-1234
 - [Setup](#Setup)
   - [Install](#Install)
 - [Configuration](#Configuration)
-    - [For Jira Cloud](#ForJiraCloud)
-    - [For Jira Data Center](#ForJiraDataCenter)
+  - [For Jira Cloud](#ForJiraCloud)
+  - [For Jira Data Center](#ForJiraDataCenter)
   - [Setup shell completions](#Setupshellcompletions)
 - [Development](#Development)
   - [Run E2E tests against local sources](#RunE2Etestsagainstlocalsources)
@@ -115,11 +115,13 @@ git-jira-branch switch MYAPP-1234
 ### <a name='Openticketsinyourbrowser'></a>Open tickets in your browser
 
 1. For the current branch:
+
    ```bash
    $ git jira-branch open
    > Opening ticket url 'https://gcjb.atlassian.net/browse/GCJB-164' in your default browser...
    ```
 2. For a given ticket:
+
    ```bash
    $ git jira-branch open GCJB-1234
    > Opening ticket url 'https://gcjb.atlassian.net/browse/GCJB-1234' in your default browser...
@@ -225,10 +227,11 @@ the stable release ships. Return to stable with
 #### <a name='ForJiraCloud'></a>For Jira Cloud
 
 1. Create a Jira API Token [See Jira
-   Docs](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/)
+Docs](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/)
 1. Add the created API Token, your login email, the base url of your Jira
    instance and optionally a default Jira key prefix to your environment.
    For example in your `.bashrc` or `.zshrc`:
+
    ```bash
    export JIRA_USER_EMAIL="YOUR_JIRA_LOGIN_EMAIL"
    export JIRA_API_TOKEN="YOUR_API_TOKEN"
@@ -243,10 +246,11 @@ support is best effort: it is not covered by the E2E test suite and has not
 been tested by the author.**
 
 1. Create a Jira PAT (Personal Access Token) [See Jira
-   Docs](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html)
+Docs](https://confluence.atlassian.com/enterprise/using-personal-access-tokens-1026032365.html)
 1. Add the created Jira PAT, the base url of your Jira instance and optionally a
    default Jira key prefix to your environment.
    For example in your `.bashrc` or `.zshrc`:
+
    ```bash
    export JIRA_PAT="YOUR_PERSONAL_ACCESS_TOKEN"
    export JIRA_API_URL="https://jira.mycompany.com"

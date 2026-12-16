@@ -1,26 +1,26 @@
 version: 2
 updates:
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: "npm"
+    directory: "/"
     versioning-strategy: increase
     groups:
       production-dependencies:
-        dependency-type: 'production'
+        dependency-type: "production"
       development-dependencies:
-        dependency-type: 'development'
+        dependency-type: "development"
     ignore:
-      - dependency-name: '@types/node'
+      - dependency-name: "@types/node"
         update-types:
-          - 'version-update:semver-major'
+          - "version-update:semver-major"
     cooldown:
       default-days: 3
     schedule:
-      interval: 'daily'
-      time: '09:00'
-      timezone: 'Europe/Berlin'
-  - package-ecosystem: 'github-actions'
-    directory: '/'
+      interval: "daily"
+      time: "09:00"
+      timezone: "Europe/Berlin"
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
-      interval: 'daily'
-      time: '09:00'
-      timezone: 'Europe/Berlin'
+      interval: "daily"
+      time: "09:00"
+      timezone: "Europe/Berlin"
