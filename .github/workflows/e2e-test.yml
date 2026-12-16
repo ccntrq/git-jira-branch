@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches:
-       - master
+      - master
 
 jobs:
   e2e-test:
@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: ${{ matrix.version }}
           runner-os: ${{ matrix.os }}
-          cache: 'pnpm'
+          cache: "pnpm"
       - name: Build
         run: pnpm build
       - name: Pack
@@ -43,5 +43,5 @@ jobs:
           JIRA_USER_EMAIL: ${{ secrets.GCJB_USER_EMAIL }}
           JIRA_API_URL: ${{ vars.GCJB_JIRA_API_URL }}
           JIRA_KEY_PREFIX: ${{ vars.GCJB_JIRA_KEY_PREFIX }}
-          GIT_JB_BIN: 'git-jira-branch'
+          GIT_JB_BIN: "git-jira-branch"
         run: pnpm e2e-test:ci

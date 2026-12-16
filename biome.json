@@ -8,6 +8,7 @@
     "formatWithErrors": true,
     "indentStyle": "space"
   },
+  "markdown": { "parser": { "frontmatter": true } },
   "javascript": {
     "formatter": {
       "quoteStyle": "single",

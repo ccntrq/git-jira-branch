@@ -55,10 +55,7 @@ export const ticketSelectionFromKey = (key: string): TicketSelection => ({
 });
 
 type TicketSelectorError =
-  | AppConfigError
-  | GitExecError
-  | JiraApiError
-  | UsageError;
+  AppConfigError | GitExecError | JiraApiError | UsageError;
 
 export class TicketSelector extends Context.Tag('TicketSelector')<
   TicketSelector,
