@@ -45,12 +45,9 @@ describe('cli', () => {
           cliTestLayer,
         );
 
-        expect(
-          (mockLog.mock.calls[0]?.[0] as string)
-            .split(/\n/)
-            .slice(3)
-            .join('\n'),
-        ).toMatchSnapshot();
+        const help: unknown = mockLog.mock.calls[0]?.[0];
+        expect.assert(typeof help === 'string');
+        expect(help.split(/\n/).slice(3).join('\n')).toMatchSnapshot();
       }),
     );
   });
