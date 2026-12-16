@@ -1,4 +1,5 @@
 name: "Setup node, pnpm and dependencies"
+description: Set up Node.js and pnpm and install project dependencies
 inputs:
   node-version:
     description: "Node version to use"

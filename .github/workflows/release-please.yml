@@ -21,13 +21,24 @@ jobs:
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           fetch-depth: 0
+          # Let Changesets authenticate git pushes with its PAT so synchronize triggers CI.
+          persist-credentials: false
       - name: Setup Node, pnpm, and dependencies
         uses: ./.github/actions/setup-node-and-pnpm-dependencies
       # Changesets 2.31 expects the npm 11 metadata shape from `npm info`.
-      # pnpm performs the actual publication using npm trusted publishing.
+      # Changesets uses pnpm for stable releases.
       - name: Install npm for Changesets registry checks
         run: npm install -g npm@11.16.0
+      # Checkout can reset origin/master to the event SHA on an older run.
+      - name: Check the live master ref
+        id: master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)
+          echo "sha=$head" >> "$GITHUB_OUTPUT"
       - name: Create release pull request or publish to npm
+        if: steps.master.outputs.sha == github.sha
         id: changesets
         uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
         with:
@@ -39,3 +50,43 @@ jobs:
         env:
           # The existing PAT lets CI run on pull requests created by this action.
           GITHUB_TOKEN: ${{ secrets.RELEASE_PLEASE_PAT }}
+      - name: Publish release candidate
+        if: steps.changesets.outputs.pullRequestNumber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.changesets.outputs.pullRequestNumber }}
+        run: |
+          # Changesets leaves the generated release commit checked out.
+          test "$(git rev-parse HEAD^)" = "$GITHUB_SHA"
+          version="$(jq -r .version package.json)-rc.$GITHUB_RUN_NUMBER"
+          npm pkg set version="$version"
+          pnpm test
+          pnpm pack --pack-destination "$RUNNER_TEMP"
+          current=$(npm view git-jira-branch dist-tags.rc)
+
+          pull=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR")
+          if ! jq -e --arg head "$(git rev-parse HEAD)" '
+            .state == "open" and .base.ref == "master" and .base.sha == env.GITHUB_SHA and
+            .head.repo.full_name == env.GITHUB_REPOSITORY and
+            .head.ref == "changeset-release/master" and .head.sha == $head
+          ' <<< "$pull" >/dev/null; then
+            echo "Release PR closed or superseded. Skipping candidate."
+            exit 0
+          fi
+
+          if [ "$current" != "$version" ]; then
+            npm publish "$RUNNER_TEMP/git-jira-branch-$version.tgz" --tag rc --access public
+          fi
+
+          issues="repos/$GITHUB_REPOSITORY/issues"
+          comment=$(gh api "$issues/$PR/comments" --paginate --jq '
+            .[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- git-jira-branch-rc -->"))) | .id')
+          body="<!-- git-jira-branch-rc -->
+          📦 Install this candidate with \`npm install -g git-jira-branch@$version\` or the newest with \`npm install -g git-jira-branch@rc\`.
+
+          [Workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+          if [ -n "$comment" ]; then
+            gh api "$issues/comments/$comment" -X PATCH -f body="$body" --silent
+          else
+            gh api "$issues/$PR/comments" -X POST -f body="$body" --silent
+          fi
