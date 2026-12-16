@@ -214,6 +214,12 @@ system and the `git` command to be available on your `$PATH`.
 npm i -g git-jira-branch
 ```
 
+To try the newest release candidate, run `npm install -g git-jira-branch@rc`.
+The release PR lists the exact version for reproducible installs. The `rc`
+tag stays on the last candidate until a new one is published, even after
+the stable release ships. Return to stable with
+`npm install -g git-jira-branch@latest`.
+
 ### <a name='Configuration'></a>Configuration
 
 #### <a name='ForJiraCloud'></a>For Jira Cloud
@@ -323,6 +329,12 @@ package do not need a changeset.
 After changesets reach `master`, the release workflow collects them in the
 `Release package updates` pull request. Merging that pull request publishes the
 new version to npm and creates the corresponding GitHub release automatically.
+
+When Changesets creates or updates the release PR, the workflow runs
+`pnpm test`. If it passes, the workflow publishes a candidate under npm’s
+`rc` tag without waiting for the full PR checks. It posts the exact version
+and a link to the workflow run on the PR. The suffix in `3.0.0-rc.42` is the release
+workflow run number, which stays the same on retries.
 
 ## <a name='Contributors'></a>Contributors
 
